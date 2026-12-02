@@ -252,6 +252,37 @@ export default function AboutPage() {
         </Box>
       </Box>
 
+      {/* §05 作者 */}
+      <Box sx={{ pt: { xs: 6, md: 8 }, pb: { xs: 4, md: 6 }, borderTop: 1, borderColor: 'divider' }}>
+        <Stack
+          direction="row"
+          spacing={1.5}
+          sx={{ mb: 3, alignItems: 'baseline' }}
+        >
+          <Typography
+            variant="overline"
+            sx={{ color: 'primary.main', fontFamily: 'var(--font-geist-mono)' }}
+          >
+            §05
+          </Typography>
+          <Typography variant="h3" sx={{ fontWeight: 500 }}>
+            关于作者
+          </Typography>
+        </Stack>
+        <Typography variant="body1" sx={{ maxWidth: 720, color: 'text.secondary', fontSize: 16, lineHeight: 1.75, mb: 3 }}>
+          这里是鹿码人的工具站。他的个人网站是一间 3088 年的屋子——作品、手稿和陪护机 P-9 都在那里。
+        </Typography>
+        <MuiLink
+          href="https://zone.deerblock.cn"
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="hover"
+          sx={{ fontSize: 16, fontWeight: 500 }}
+        >
+          去鹿码人的房间看看 ↗
+        </MuiLink>
+      </Box>
+
       <Box
         sx={{
           borderTop: 1,
