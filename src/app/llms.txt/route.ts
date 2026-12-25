@@ -20,7 +20,7 @@ export function GET() {
 - 站点名称：Toolkit Page
 - 类型：Web 工具集合（Web Application）
 - 主语言：简体中文（zh-CN）
-- 部署目标：Vercel
+- 部署目标：Cloudflare Pages（Next.js 静态导出）
 - 所有工具均无后端依赖：图片处理、PDF 处理等全部在浏览器内执行，用户数据不离开设备。
 
 ## 工具列表

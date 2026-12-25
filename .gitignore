@@ -13,6 +13,9 @@
 /.next/
 /out/
 
+# 外置大资源（模型等），上传到对象存储，不进仓库/构建产物
+/assets/
+
 # production
 /build
 

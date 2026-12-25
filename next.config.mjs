@@ -5,18 +5,9 @@ const require = createRequire(import.meta.url);
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // 允许在任何主机名访问 /llms.txt 等静态文件
-  async headers() {
-    return [
-      {
-        source: '/llms.txt',
-        headers: [
-          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
-          { key: 'Cache-Control', value: 'public, max-age=3600' },
-        ],
-      },
-    ];
-  },
+  // 纯静态导出（out/），用于 Cloudflare Pages 等静态托管。
+  // 站点无任何服务端能力，所有页面在构建期预渲染。
+  output: 'export',
   webpack: (config, { isServer, webpack }) => {
     if (!isServer) {
       // pdfjs-dist 5 是纯 ESM，webpack 5 默认会把它转 CJS；

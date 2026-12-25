@@ -33,15 +33,39 @@ npm run build
 npm run start      # 生产模式启动
 ```
 
-## 部署到 Vercel
+## 部署到 Cloudflare Pages
+
+站点为**纯静态导出**（`npm run build` 产出 `out/`），不需要 `@cloudflare/next-on-pages` / OpenNext 等 SSR 适配器。
 
 1. 推送代码到 GitHub
-2. 在 Vercel 后台 Import Project
-3. Framework Preset 自动识别为 Next.js
-4. 设置环境变量 `NEXT_PUBLIC_SITE_URL` 为你的线上域名
-5. Deploy
+2. Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git**，选择本仓库
+3. 构建设置：
+   - Framework preset：**None**
+   - Build command：`npm run build`
+   - Build output directory：`out`
+   - Node 版本：由仓库根目录的 `.node-version`（20）指定
+4. 环境变量（Settings → Environment variables）：
+   - `NEXT_PUBLIC_SITE_URL`：线上域名，如 `https://your-domain.com`
+   - `NEXT_PUBLIC_MIGAN_MODEL_URL`：模型外置地址（见下）
+5. Deploy；之后每次 `git push` 自动构建部署
 
-> Vercel 默认会预渲染所有静态路由、生成 sitemap.xml / robots.txt / manifest.webmanifest。
+> 静态导出会生成 `out/sitemap.xml` / `out/robots.txt` / `out/manifest.webmanifest` 与 `out/llms.txt`。
+
+### 大模型外置（Cloudflare R2）
+
+Cloudflare Pages/Workers 的静态资源**单文件上限为 25 MiB**。`migan_pipeline_v2.onnx`（27 MiB）超限，已从 `public/` 移出并加入 `.gitignore`（现位于本地 `assets/models/`，**不入库、不进构建产物**）。
+
+请把它上传到 **Cloudflare R2**（或任意对象存储/CDN），再用 `NEXT_PUBLIC_MIGAN_MODEL_URL` 指向其公网地址：
+
+```bash
+# 上传到 R2（需已配置 wrangler 登录与 R2 权限）
+npx wrangler r2 object put toolkit-assets/models/migan_pipeline_v2.onnx \
+  --file assets/models/migan_pipeline_v2.onnx
+```
+
+- `NEXT_PUBLIC_MIGAN_MODEL_URL` 示例：`https://pub-xxxxxxxx.r2.dev/models/migan_pipeline_v2.onnx`（或绑定自定义域名）
+- 模型经浏览器 IndexedDB 缓存，用户仅首次访问时下载一次（见 `src/lib/onnx-runtime/model-cache.ts`）
+- 本地开发若无该环境变量，模型会回退到 `/models/migan_pipeline_v2.onnx`；可在 `.env.local` 中配置指向 R2
 
 ## 目录结构
 
