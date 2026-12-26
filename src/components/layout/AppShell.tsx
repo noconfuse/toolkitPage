@@ -64,21 +64,44 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           >
             <Box
               sx={{
-                width: 18,
-                height: 18,
-                borderRadius: '4px',
+                width: 20,
+                height: 20,
+                borderRadius: '5px',
                 bgcolor: 'primary.main',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#fff',
-                fontSize: 11,
-                fontWeight: 700,
               }}
             >
-              T
+              {/* Zelk 标识：3×3 点阵，中心缺失（就地完成，不依赖云端） */}
+              <Box
+                component="svg"
+                viewBox="0 0 24 24"
+                aria-hidden
+                sx={{ width: 13, height: 13, display: 'block' }}
+              >
+                {[
+                  [4.5, 4.5],
+                  [12, 4.5],
+                  [19.5, 4.5],
+                  [4.5, 12],
+                  [19.5, 12],
+                  [4.5, 19.5],
+                  [12, 19.5],
+                  [19.5, 19.5],
+                ].map(([cx, cy]) => (
+                  <circle
+                    key={`${cx}-${cy}`}
+                    cx={cx}
+                    cy={cy}
+                    r={2.6}
+                    fill="currentColor"
+                  />
+                ))}
+              </Box>
             </Box>
-            Toolkit
+            Zelk
           </Box>
 
           <Stack direction="row" sx={{ ml: 3, alignItems: 'center' }}>

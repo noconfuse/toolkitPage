@@ -1,4 +1,4 @@
-# Toolkit Page
+# Zelk
 
 一个聚合实用工具的极简站点，**本地优先、零追踪、SEO/GEO 友好**。
 
@@ -114,7 +114,7 @@ public/
 
 ## License
 
-本项目使用 **MIT License** 开源，Copyright © 2026 Toolkit Page contributors。完整协议见根目录 [LICENSE](./LICENSE) 文件。
+本项目使用 **MIT License** 开源，Copyright © 2026 Zelk contributors。完整协议见根目录 [LICENSE](./LICENSE) 文件。
 
 - 允许：商用、修改、分发、私用
 - 要求：保留版权声明与许可声明

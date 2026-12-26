@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, SITE_NAME } from '@/lib/site-config';
 import { TOOLS } from '@/lib/tools-registry';
 import {
   HeroComposition,
@@ -26,7 +26,7 @@ import {
   ThumbWatermark,
 } from '@/components/visuals';
 
-const TITLE = 'Toolkit · 浏览器即用的小工具';
+const TITLE = 'Zelk · 浏览器即用的小工具';
 const DESCRIPTION =
   '图片合成、PDF 贴图，以及更多本地优先的浏览器工具。';
 
@@ -66,7 +66,7 @@ export default function HomePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Toolkit Page',
+    name: SITE_NAME,
     url: SITE_URL,
     description: DESCRIPTION,
   };

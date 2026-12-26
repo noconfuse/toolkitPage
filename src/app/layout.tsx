@@ -7,6 +7,7 @@ import ThemeRegistry from '@/lib/ThemeRegistry';
 import AppShell from '@/components/layout/AppShell';
 import NoiseOverlay from '@/components/layout/NoiseOverlay';
 import SkipLink from '@/components/layout/SkipLink';
+import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/site-config';
 import './globals.css';
 
@@ -28,8 +29,17 @@ export const metadata: Metadata = {
     '工具集合',
   ],
   applicationName: SITE_NAME,
-  authors: [{ name: 'Toolkit' }],
-  creator: 'Toolkit',
+  authors: [{ name: 'Zelk' }],
+  creator: 'Zelk',
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/icons/apple-touch-icon.png',
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: 'default',
+  },
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
@@ -37,9 +47,6 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [
-      { url: '/og-cover.png', width: 1200, height: 630, alt: SITE_NAME },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -84,6 +91,7 @@ export default function RootLayout({
           <AppShell>{children}</AppShell>
         </ThemeRegistry>
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

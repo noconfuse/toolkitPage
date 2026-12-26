@@ -1,0 +1,3 @@
+# Next.js 静态导出的 OG 图无扩展名，需显式声明 Content-Type
+/opengraph-image
+  Content-Type: image/png

@@ -10,7 +10,7 @@ import { TOOLS_BY_CATEGORY } from '@/lib/tools-registry';
 
 const TITLE = '工具索引';
 const DESCRIPTION =
-  '按分类浏览 Toolkit Page 提供的全部在线工具。';
+  '按分类浏览 Zelk 提供的全部在线工具。';
 
 export const metadata: Metadata = {
   title: TITLE,

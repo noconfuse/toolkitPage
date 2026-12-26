@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, SITE_NAME } from '@/lib/site-config';
 import { CATEGORIES, TOOLS } from '@/lib/tools-registry';
 
 export const dynamic = 'force-static';
@@ -11,16 +11,16 @@ export function GET() {
     return `### ${cat.label}\n\n${items}`;
   }).join('\n\n');
 
-  const body = `# Toolkit Page
+  const body = `# ${SITE_NAME}
 
 > 一个聚合实用工具的极简站点，主张本地优先，所有能本地完成的操作都在浏览器内完成，用户文件不上传。
 
 ## 关于
 
-- 站点名称：Toolkit Page
+- 站点名称：${SITE_NAME}
 - 类型：Web 工具集合（Web Application）
 - 主语言：简体中文（zh-CN）
-- 部署目标：Cloudflare Pages（Next.js 静态导出）
+- 部署目标：Cloudflare（Workers + 静态资源）
 - 所有工具均无后端依赖：图片处理、PDF 处理等全部在浏览器内执行，用户数据不离开设备。
 
 ## 工具列表
