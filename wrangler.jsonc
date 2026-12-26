@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers 静态资源托管配置。
+  // 无 Worker 脚本（纯静态资源）：构建产物 out/ 直接作为静态站点部署。
+  // 部署命令 `npx wrangler deploy` 会读取本文件。
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // 必须与 Cloudflare 控制台里的项目名称一致
+  "name": "toolkitpage",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    // Next.js 静态导出（next.config.mjs 的 output: 'export'）产物目录
+    "directory": "./out",
+    // 未匹配到文件时，返回最近的 404.html（out/404.html）
+    "not_found_handling": "404-page"
+  }
+}

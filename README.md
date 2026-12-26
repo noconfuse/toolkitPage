@@ -33,23 +33,24 @@ npm run build
 npm run start      # 生产模式启动
 ```
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare（Workers + 静态资源）
 
-站点为**纯静态导出**（`npm run build` 产出 `out/`），不需要 `@cloudflare/next-on-pages` / OpenNext 等 SSR 适配器。
+站点为**纯静态导出**（`npm run build` 产出 `out/`），通过 [wrangler.jsonc](./wrangler.jsonc) 把 `out/` 作为 Worker 的静态资源托管，**不需要** `@cloudflare/next-on-pages` / OpenNext 等 SSR 适配器。
 
 1. 推送代码到 GitHub
-2. Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git**，选择本仓库
+2. Cloudflare Dashboard → **Workers & Pages → 创建应用程序 → 来自 Git 仓库**，选择本仓库
 3. 构建设置：
-   - Framework preset：**None**
-   - Build command：`npm run build`
-   - Build output directory：`out`
+   - 项目名称：与 [wrangler.jsonc](./wrangler.jsonc) 里的 `name` 保持一致（默认 `toolkitpage`）
+   - 构建命令：`npm run build`
+   - 部署命令：`npx wrangler deploy`
    - Node 版本：由仓库根目录的 `.node-version`（20）指定
-4. 环境变量（Settings → Environment variables）：
+4. 环境变量：
    - `NEXT_PUBLIC_SITE_URL`：线上域名，如 `https://your-domain.com`
    - `NEXT_PUBLIC_MIGAN_MODEL_URL`：模型外置地址（见下）
-5. Deploy；之后每次 `git push` 自动构建部署
+5. 部署；之后每次 `git push` 自动构建部署
 
-> 静态导出会生成 `out/sitemap.xml` / `out/robots.txt` / `out/manifest.webmanifest` 与 `out/llms.txt`。
+> `wrangler.jsonc` 的 `assets.directory` 指向 `out/`，`not_found_handling: "404-page"` 会使用 `out/404.html`。
+> 静态导出同时生成 `out/sitemap.xml` / `out/robots.txt` / `out/manifest.webmanifest` / `out/llms.txt`。
 
 ### 大模型外置（Cloudflare R2）
 

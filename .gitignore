@@ -35,6 +35,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# wrangler 本地模拟状态（含本地 R2 对象，勿提交）
+/.wrangler/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
