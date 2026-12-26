@@ -21,7 +21,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import TextField from '@mui/material/TextField';
 import Chip from '@mui/material/Chip';
 import JSZip from 'jszip';
-import { pdfjs } from 'react-pdf';
+import { loadPdfjs } from '@/lib/pdfjs';
 import {
   ToolWorkbench,
   SidebarTitle,
@@ -29,9 +29,6 @@ import {
   SidebarResourceInfo,
   formatBytes,
 } from '@/components/tools/ToolWorkbench';
-
-// 使用本地 worker（与 PDF 贴图一致）
-pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 type Mode = 'merge' | 'split';
 
@@ -122,6 +119,7 @@ function SplitPreview({
     const run = async () => {
       try {
         const bytes = await file.arrayBuffer();
+        const pdfjs = await loadPdfjs();
         const doc = await pdfjs.getDocument({ data: bytes }).promise;
         const out: { n: number; url: string }[] = [];
         for (let i = 1; i <= doc.numPages; i++) {

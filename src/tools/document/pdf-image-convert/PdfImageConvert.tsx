@@ -3,9 +3,8 @@
 // 图片 ↔ PDF 互转：图片转 PDF（多图合并）+ PDF 转图片（批量导出 PNG/JPG）
 
 import * as React from 'react';
-import { pdfjs } from 'react-pdf';
 import { PDFDocument } from 'pdf-lib';
-import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
+import { loadPdfjs, type PDFDocumentProxy, type PDFPageProxy } from '@/lib/pdfjs';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
@@ -33,8 +32,6 @@ import {
   TipCard,
   SidebarResourceInfo,
 } from '@/components/tools/ToolWorkbench';
-
-pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 // ───────── 通用：读取文件为 ArrayBuffer / dataURL ─────────
 const readBuffer = (file: File) => file.arrayBuffer();
@@ -339,6 +336,7 @@ export default function PdfImageConvert({
     setPdfFile(file);
     try {
       const data = await file.arrayBuffer();
+      const pdfjs = await loadPdfjs();
       const newDoc = await pdfjs.getDocument({ data }).promise;
       doc?.destroy();
       setDoc(newDoc);

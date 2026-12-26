@@ -1,8 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { pdfjs } from 'react-pdf';
-import type { PDFDocumentProxy } from 'pdfjs-dist';
+import { loadPdfjs, type PDFDocumentProxy } from '@/lib/pdfjs';
 import { PDFDocument, degrees } from 'pdf-lib';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -38,9 +37,6 @@ import {
   pickCorner,
   type Point,
 } from '@/tools/image/combine/_lib/transform';
-
-// 使用本地 worker
-pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 // 页面像素 = PDF pt × 2（≈144dpi，屏幕显示清晰），也是贴图层的坐标域
 const PAGE_RENDER_SCALE = 2;
@@ -221,6 +217,7 @@ export default function PdfStamp({
     }
     setError(null);
     const data = await file.arrayBuffer();
+    const pdfjs = await loadPdfjs();
     const newDoc = await pdfjs.getDocument({ data }).promise;
     setDoc(newDoc);
     setPageCount(newDoc.numPages);
