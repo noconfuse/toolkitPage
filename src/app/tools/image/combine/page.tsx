@@ -4,6 +4,8 @@ import Box from '@mui/material/Box';
 import { SITE_URL } from '@/lib/site-config';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/json-ld';
 import { CATEGORIES, getToolByHref } from '@/lib/tools-registry';
+import { TOOL_GUIDES } from '@/lib/tool-guides';
+import ToolArticle from '@/components/tools/ToolArticle';
 
 // 与其它图片工具一致：客户端组件 ssr:false，避免 useSearchParams 在预渲染时报 Suspense 错误
 const ImageCombine = dynamic(() => import('@/tools/image/combine/ImageCombine'), { ssr: false });
@@ -46,6 +48,8 @@ export default function Page() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
       <ImageCombine title={TITLE} description={TOOL.description} />
+
+      <ToolArticle tool={TOOL} guide={TOOL_GUIDES[TOOL.id]} />
 
       <script
         type="application/ld+json"

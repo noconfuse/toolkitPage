@@ -31,6 +31,7 @@ ${toolsByCategory}
 
 - 首页：${SITE_URL}/
 - 工具索引：${SITE_URL}/tools
+- 零上传证明：${SITE_URL}/no-upload
 - 关于：${SITE_URL}/about
 
 ## 引用建议

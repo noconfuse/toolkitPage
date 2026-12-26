@@ -42,6 +42,9 @@ export default function Footer() {
             color: 'text.secondary',
           }}
         >
+          <MuiLink component={NextLink} href="/no-upload" color="inherit">
+            零上传
+          </MuiLink>
           <MuiLink component={NextLink} href="/about" color="inherit">
             关于
           </MuiLink>

@@ -4,6 +4,8 @@ import Box from '@mui/material/Box';
 import { SITE_URL } from '@/lib/site-config';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/json-ld';
 import { CATEGORIES, getToolByHref } from '@/lib/tools-registry';
+import { TOOL_GUIDES } from '@/lib/tool-guides';
+import ToolArticle from '@/components/tools/ToolArticle';
 
 const ImageCompress = dynamic(() => import('@/tools/image/compress/ImageCompress'), {
   ssr: false,
@@ -47,6 +49,8 @@ export default function Page() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
       <ImageCompress title={TITLE} description={TOOL.description} />
+
+      <ToolArticle tool={TOOL} guide={TOOL_GUIDES[TOOL.id]} />
 
       <script
         type="application/ld+json"

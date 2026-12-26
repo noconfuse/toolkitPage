@@ -4,6 +4,8 @@ import Box from '@mui/material/Box';
 import { SITE_URL } from '@/lib/site-config';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/json-ld';
 import { CATEGORIES, getToolByHref } from '@/lib/tools-registry';
+import { TOOL_GUIDES } from '@/lib/tool-guides';
+import ToolArticle from '@/components/tools/ToolArticle';
 
 // 签名画板依赖 canvas + 摄像头，必须跳过 SSR
 const SignatureTool = dynamic(() => import('@/tools/image/signature/SignatureTool'), {
@@ -48,6 +50,8 @@ export default function Page() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
       <SignatureTool title={TITLE} description={TOOL.description} />
+
+      <ToolArticle tool={TOOL} guide={TOOL_GUIDES[TOOL.id]} />
 
       <script
         type="application/ld+json"

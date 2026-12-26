@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 const LINKS = [
+  { k: '零上传证明', v: '三种当场验证「文件不上传」的方法', href: '/no-upload' },
   { k: 'llms.txt', v: '为 AI 准备的站点清单', href: '/llms.txt' },
   { k: '工具索引', v: '查看全部工具', href: '/tools' },
 ];
@@ -135,8 +136,8 @@ export default function AboutPage() {
             能用浏览器完成的就不上服务器。你的文件不会上传——打开浏览器开发者工具看一眼网络请求就能确认这一点。
           </Typography>
           <Typography variant="body1">
-            <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>无追踪。</Box>{' '}
-            没有第三方统计脚本在后台悄悄记录你的行为；如果将来接入流量统计，会在这一页明确告知。
+            <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>只做匿名统计。</Box>{' '}
+            站点使用 Google Analytics 统计页面访问量，它接触不到你处理的文件内容。想自己验证文件没被上传，看<Box component={NextLink} href="/no-upload" sx={{ color: 'text.primary', fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 2 }}>零上传证明</Box>。
           </Typography>
           <Typography variant="body1">
             <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>诚实标注。</Box>{' '}

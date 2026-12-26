@@ -1,14 +1,14 @@
 /* eslint-disable no-restricted-globals */
 // Zelk 离线 Service Worker
 // 策略：
-// - 预缓存应用外壳（首页 / 工具页 / 关于 / manifest），保证离线可打开。
+// - 预缓存应用外壳（首页 / 工具页 / 零上传 / 关于 / manifest），保证离线可打开。
 // - 页面导航：网络优先，失败回退缓存，保证内容更新及时且离线可用。
 // - 静态资源（/_next/static、图标、字体、wasm 等）：缓存优先 + 后台更新。
 // - 跨域请求（如 R2 上的大模型）不拦截，交由 IndexedDB / 浏览器缓存处理。
 const VERSION = 'v1';
 const PRECACHE = `zelk-precache-${VERSION}`;
 const RUNTIME = `zelk-runtime-${VERSION}`;
-const APP_SHELL = ['/', '/tools', '/about', '/manifest.webmanifest'];
+const APP_SHELL = ['/', '/tools', '/no-upload', '/about', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

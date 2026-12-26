@@ -233,6 +233,7 @@ export function ToolWorkbench({
           >
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Typography
+                component="h2"
                 variant="h2"
                 sx={{
                   fontSize: { xs: 24, md: 32 },
