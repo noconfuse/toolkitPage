@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import * as React from 'react';
-import { GoogleAnalytics } from '@next/third-parties/google';
 import ThemeRegistry from '@/lib/ThemeRegistry';
 import AppShell from '@/components/layout/AppShell';
 import NoiseOverlay from '@/components/layout/NoiseOverlay';
@@ -77,8 +76,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Google Analytics：在 Vercel 配置 NEXT_PUBLIC_GA_ID（GA4 的 G- 开头 ID）后自动生效
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
   return (
     <html
       lang="zh-CN"
@@ -90,7 +87,6 @@ export default function RootLayout({
           <NoiseOverlay />
           <AppShell>{children}</AppShell>
         </ThemeRegistry>
-        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
         <ServiceWorkerRegister />
       </body>
     </html>

@@ -6,7 +6,7 @@ import LegalDoc, { type LegalBlock } from '@/components/legal/LegalDoc';
 
 const TITLE = '隐私政策';
 const DESCRIPTION =
-  '本站不设账号、不接收你处理的文件；页面访问统计（Google Analytics）、服务器日志、本机缓存与第三方服务的完整清单，以及你可以做的选择。';
+  '本站不设账号、不接收你处理的文件，也不加载第三方统计脚本。这里列清会发生的网络请求、服务器日志、本机缓存，以及你可以做的选择。';
 const UPDATED = '2026-12-31';
 
 export const metadata: Metadata = {
@@ -33,11 +33,10 @@ const BLOCKS: LegalBlock[] = [
     ],
   },
   {
-    heading: '访问统计（Google Analytics）',
+    heading: '访问统计与 Cookie',
     paras: [
-      '本站接入 Google Analytics 4（Google LLC）统计页面访问量，用于判断哪些工具值得继续投入。',
-      '它记录的是页面层面的信息：访问的页面路径、来源链接、浏览器与设备类型、大致地理位置（由 IP 推断）、以及 _ga 类 Cookie 生成的随机标识。它接触不到你放进工具的文件、签名笔迹或摄像头画面。',
-      'Google 对这些数据的处理见其隐私政策（policies.google.com/privacy）。你可以安装广告/统计拦截扩展，或在浏览器里拒绝 Cookie，都不影响本站任何工具的使用。',
+      '本站当前不加载任何第三方统计脚本（包括 Google Analytics），不设置统计 Cookie，也不做跨站跟踪。',
+      '如果未来启用不写 Cookie 的访问统计（例如 Cloudflare Web Analytics），只统计页面浏览量、来源与大致地区，不接触你处理的文件；启用时会更新本页说明。',
     ],
   },
   {
@@ -51,13 +50,12 @@ const BLOCKS: LegalBlock[] = [
     list: [
       'Service Worker 离线缓存：保存页面静态资源，便于断网或网络不稳时继续使用。',
       'IndexedDB（库名 toolkit-inpaint）：缓存去水印模型文件，避免每次重新下载；去背景的模型分块由浏览器缓存（IndexedDB / HTTP 缓存）保存。',
-      '本站不把任何用户文件或签名写入本地存储，刷新页面即清空；本站代码不写自己的 Cookie（_ga 等来自 Google Analytics）。',
+      '本站不把任何用户文件或签名写入本地存储，刷新页面即清空；本站不写任何 Cookie。',
     ],
   },
   {
     heading: '第三方服务清单',
     list: [
-      'Google Analytics：页面访问统计（上文第 3 节）。',
       'Cloudflare：站点托管、CDN 与请求日志。',
       '对象存储 / CDN（若在部署中配置）：托管 AI 模型文件，只提供下载。',
       '本站不出售、不共享你的数据，也没有可用于出售的个人数据。若未来接入广告（例如 Google AdSense），广告商可能使用 Cookie 投放广告，届时会在本页更新并明确标注。',
