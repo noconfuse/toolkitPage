@@ -825,19 +825,30 @@ export default function ImageCombine({
                   style={{ position: 'absolute', width: 1, height: 1, opacity: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}
                 />
               </Box>
-              <Slider
-                size="small"
-                value={bgColor?.opacity ?? 1}
-                min={0}
-                max={1}
-                step={0.05}
-                onChange={(_, v) => handleBgOpacity(v as number)}
-                disabled={!bgColor}
-                sx={{ flex: 1 }}
-              />
-              <IconButton size="small" onClick={handleClearBg} disabled={!bgColor} title="清除背景色">
-                <DeleteOutlineIcon sx={{ fontSize: 16 }} />
-              </IconButton>
+              <Stack spacing={0.25} sx={{ flex: 1 }}>
+                <Slider
+                  size="small"
+                  value={bgColor?.opacity ?? 1}
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  onChange={(_, v) => handleBgOpacity(v as number)}
+                  disabled={!bgColor}
+                />
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)' }}
+                >
+                  不透明度 {bgColor ? `${Math.round(bgColor.opacity * 100)}%` : '—'}
+                </Typography>
+              </Stack>
+              <Tooltip title={bgColor ? '清除背景色' : '未设置背景色'}>
+                <span>
+                  <IconButton size="small" onClick={handleClearBg} disabled={!bgColor}>
+                    <DeleteOutlineIcon sx={{ fontSize: 16 }} />
+                  </IconButton>
+                </span>
+              </Tooltip>
             </Stack>
           </Box>
           {/* CONFIG_COMBINE_2 */}
@@ -1075,10 +1086,7 @@ export default function ImageCombine({
         <SidebarResourceInfo
           data={{
             name: layers.length ? `${layers.length} 个图层` : undefined,
-            extra: [
-              { label: '画布', value: `${canvasW} × ${canvasH}` },
-              ...(resultBlob ? [{ label: '已导出', value: `${resultW} × ${resultH}` }] : []),
-            ],
+            extra: resultBlob ? [{ label: '已导出', value: `${resultW} × ${resultH}` }] : undefined,
           }}
         />
       }
@@ -1100,26 +1108,32 @@ export default function ImageCombine({
               onChange={handleAddImage}
             />
           </Button>
-          <Button
-            variant="outlined"
-            color="inherit"
-            size="small"
-            onClick={handleDownload}
-            disabled={layers.length === 0}
-          >
-            画布下载
-          </Button>
-          <Tooltip title="去除周围透明像素后导出（结果尺寸小于画布，默认下载）">
-            <Button
-              variant="contained"
-              color="primary"
-              size="small"
-              startIcon={<DownloadIcon sx={{ fontSize: 16 }} />}
-              onClick={handleTrimmedDownload}
-              disabled={layers.length === 0}
-            >
-              下载
-            </Button>
+          <Tooltip title="按画布尺寸导出（保留四周透明区域）">
+            <span>
+              <Button
+                variant="outlined"
+                color="inherit"
+                size="small"
+                onClick={handleDownload}
+                disabled={layers.length === 0}
+              >
+                按画布导出
+              </Button>
+            </span>
+          </Tooltip>
+          <Tooltip title="自动裁掉四周透明像素后导出（默认）">
+            <span>
+              <Button
+                variant="contained"
+                color="primary"
+                size="small"
+                startIcon={<DownloadIcon sx={{ fontSize: 16 }} />}
+                onClick={handleTrimmedDownload}
+                disabled={layers.length === 0}
+              >
+                裁边下载
+              </Button>
+            </span>
           </Tooltip>
           <Button
             variant="text"
@@ -1131,22 +1145,24 @@ export default function ImageCombine({
           >
             清空
           </Button>
-          <Box sx={{ flex: 1 }} />
-          <Typography
-            variant="caption"
-            sx={{
-              fontFamily: 'var(--font-geist-mono)',
-              color: 'text.secondary',
-              maxWidth: 280,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {layers.length > 0
-              ? `${layers[0].name} · ${layers.length} 个图层`
-              : `${canvasW} × ${canvasH}`}
-          </Typography>
+          {layers.length > 0 && (
+            <>
+              <Box sx={{ flex: 1 }} />
+              <Typography
+                variant="caption"
+                sx={{
+                  fontFamily: 'var(--font-geist-mono)',
+                  color: 'text.secondary',
+                  maxWidth: 280,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {layers[0].name} · {layers.length} 个图层
+              </Typography>
+            </>
+          )}
         </Stack>
       }
     >
@@ -1227,7 +1243,7 @@ export default function ImageCombine({
             />
           )}
 
-          {/* 空状态占位：无图层且无背景色 */}
+          {/* 空状态占位：无图层且无背景色。主按钮直接放画布中央，视线不用去找左下角 */}
           {layers.length === 0 && !bgColor && (
             <Box
               sx={{
@@ -1237,13 +1253,22 @@ export default function ImageCombine({
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 1.5,
+                gap: 1.25,
                 color: 'text.secondary',
-                pointerEvents: 'none',
               }}
             >
               <AddPhotoAlternateIcon sx={{ fontSize: 36, opacity: 0.5 }} />
-              <Typography variant="body2">添加图片开始合成</Typography>
+              <Button
+                variant="contained"
+                size="small"
+                startIcon={<AddPhotoAlternateIcon sx={{ fontSize: 16 }} />}
+                onClick={() => baseFileInputRef.current?.click()}
+              >
+                添加图片
+              </Button>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                或把图片拖进页面
+              </Typography>
             </Box>
           )}
         </Box>
