@@ -37,7 +37,9 @@ export default function Footer() {
         <Box
           sx={{
             display: 'flex',
+            flexWrap: 'wrap',
             gap: 3,
+            rowGap: 1,
             fontSize: 13,
             color: 'text.secondary',
           }}
@@ -50,6 +52,15 @@ export default function Footer() {
           </MuiLink>
           <MuiLink component={NextLink} href="/tools" color="inherit">
             工具
+          </MuiLink>
+          <MuiLink component={NextLink} href="/guides" color="inherit">
+            指南
+          </MuiLink>
+          <MuiLink component={NextLink} href="/privacy" color="inherit">
+            隐私
+          </MuiLink>
+          <MuiLink component={NextLink} href="/terms" color="inherit">
+            条款
           </MuiLink>
           <MuiLink
             href="/llms.txt"

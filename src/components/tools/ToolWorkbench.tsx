@@ -1,11 +1,16 @@
 'use client';
 
 import * as React from 'react';
+import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
+import MuiLink from '@mui/material/Link';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import { TOOLS } from '@/lib/tools-registry';
 
 // 工具页面通用工作区骨架（所有工具页面统一使用）。
 //
@@ -137,6 +142,13 @@ export function ToolWorkbench({
   onPickFile,
   onDrop,
 }: ToolWorkbenchProps) {
+  // 当前路由对应的工具 → 其使用指南页（头部图章式入口，无文字）
+  const pathname = usePathname();
+  const guideTool = React.useMemo(() => {
+    const p = (pathname || '').replace(/\.html$/, '').replace(/\/$/, '');
+    return TOOLS.find((t) => t.href === p) ?? null;
+  }, [pathname]);
+
   // 拖拽高亮由组件自管理（enter/leave 计数法避免经过子元素时闪断）
   const [dragActive, setDragActive] = React.useState(false);
   const dragDepth = React.useRef(0);
@@ -253,58 +265,107 @@ export function ToolWorkbench({
               )}
             </Box>
 
-            {/* 使用说明 / 快捷键：悬停 info 图标弹出 tooltip，不占主区宽度 */}
-            {usage && (
-              <Tooltip
-                title={<Box sx={{ maxWidth: 380 }}>{usage}</Box>}
-                placement="bottom-end"
-                arrow
-                slotProps={{
-                  // 与网站底色一致（暖白），箭头颜色跟随 tooltip 背景，
-                  // 避免默认深灰箭头与内容背景不一致。
-                  tooltip: {
-                    sx: {
-                      maxWidth: 420,
-                      p: 1.5,
-                      borderRadius: 1,
-                      border: 1,
-                      borderColor: 'divider',
-                      bgcolor: 'background.default',
-                      color: 'text.primary',
-                      boxShadow: 3,
-                      fontSize: 12,
-                    },
-                  },
-                  arrow: { sx: { color: 'background.default' } },
-                }}
-              >
-                <Box
-                  component="button"
-                  type="button"
-                  aria-label="使用说明与快捷键"
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: 30,
-                    height: 30,
-                    flexShrink: 0,
-                    mt: 0.25,
-                    borderRadius: 1,
-                    border: 1,
-                    borderColor: 'divider',
-                    bgcolor: 'transparent',
-                    color: 'text.secondary',
-                    cursor: 'pointer',
-                    transition: 'color 160ms ease',
-                    '&:hover': { color: 'primary.main' },
-                  }}
-                >
-                  <InfoOutlinedIcon sx={{ fontSize: 18 }} />
-                </Box>
-              </Tooltip>
-            )}
-          </Box>
+            {/* 头部右侧图标：① 使用指南（链接）② 使用说明 / 快捷键（tooltip） */}
+            {(usage || guideTool) && (
+              <Stack direction="row" spacing={0.75} sx={{ flexShrink: 0 }}>
+                {guideTool && (
+                  <Tooltip
+                    title="使用指南"
+                    placement="bottom-end"
+                    arrow
+                    slotProps={{
+                      tooltip: {
+                        sx: {
+                          p: 0.75,
+                          px: 1.25,
+                          borderRadius: 1,
+                          border: 1,
+                          borderColor: 'divider',
+                          bgcolor: 'background.default',
+                          color: 'text.primary',
+                          boxShadow: 3,
+                          fontSize: 12,
+                        },
+                      },
+                      arrow: { sx: { color: 'background.default' } },
+                    }}
+                  >
+                    <MuiLink
+                      component={NextLink}
+                      href={`/guides/${guideTool.id}`}
+                      underline="none"
+                      aria-label={`${title} 使用指南`}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: 30,
+                        height: 30,
+                        flexShrink: 0,
+                        mt: 0.25,
+                        borderRadius: 1,
+                        border: 1,
+                        borderColor: 'divider',
+                        color: 'text.secondary',
+                        cursor: 'pointer',
+                        transition: 'color 160ms ease',
+                        '&:hover': { color: 'primary.main' },
+                      }}
+                    >
+                      <MenuBookOutlinedIcon sx={{ fontSize: 18 }} />
+                    </MuiLink>
+                  </Tooltip>
+                )}
+                {usage && (
+                  <Tooltip
+                    title={<Box sx={{ maxWidth: 380 }}>{usage}</Box>}
+                    placement="bottom-end"
+                    arrow
+                    slotProps={{
+                      tooltip: {
+                        sx: {
+                          maxWidth: 420,
+                          p: 1.5,
+                          borderRadius: 1,
+                          border: 1,
+                          borderColor: 'divider',
+                          bgcolor: 'background.default',
+                          color: 'text.primary',
+                          boxShadow: 3,
+                          fontSize: 12,
+                        },
+                      },
+                      arrow: { sx: { color: 'background.default' } },
+                    }}
+                  >
+                    <Box
+                      component="button"
+                      type="button"
+                      aria-label="使用说明与快捷键"
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: 30,
+                        height: 30,
+                        flexShrink: 0,
+                        mt: 0.25,
+                        borderRadius: 1,
+                        border: 1,
+                        borderColor: 'divider',
+                        bgcolor: 'transparent',
+                        color: 'text.secondary',
+                        cursor: 'pointer',
+                        transition: 'color 160ms ease',
+                        '&:hover': { color: 'primary.main' },
+                      }}
+                    >
+                      <InfoOutlinedIcon sx={{ fontSize: 18 }} />
+                    </Box>
+                  </Tooltip>
+                )}
+              </Stack>
+            )}          </Box>
 
           {/* 资源操作区：flex:1 占满左栏剩余空间，功能按钮行因此始终贴底 */}
           <Box sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>

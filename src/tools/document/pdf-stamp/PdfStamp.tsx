@@ -289,7 +289,21 @@ export default function PdfStamp({
     if (!vpSize) return;
     setError(null);
     const { img, url } = await readImage(file);
-    addLayerFromImage(img, url, file.name);
+    // pdf-lib 只能嵌入 PNG / JPEG；WebP、GIF 等格式先统一转成 PNG 再入栈
+    let layerUrl = url;
+    if (file.type !== 'image/png' && file.type !== 'image/jpeg') {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx || !canvas.width || !canvas.height) {
+        setError('无法读取这张图片，请换成 PNG 或 JPEG');
+        return;
+      }
+      ctx.drawImage(img, 0, 0);
+      layerUrl = canvas.toDataURL('image/png');
+    }
+    addLayerFromImage(img, layerUrl, file.name);
     event.target.value = '';
   };
 

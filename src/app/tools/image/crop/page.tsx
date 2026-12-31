@@ -2,10 +2,8 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Box from '@mui/material/Box';
 import { SITE_URL } from '@/lib/site-config';
-import { breadcrumbJsonLd, faqJsonLd } from '@/lib/json-ld';
+import { breadcrumbJsonLd } from '@/lib/json-ld';
 import { CATEGORIES, getToolByHref } from '@/lib/tools-registry';
-import { TOOL_GUIDES } from '@/lib/tool-guides';
-import ToolArticle from '@/components/tools/ToolArticle';
 
 const ImageCrop = dynamic(() => import('@/tools/image/crop/ImageCrop'), { ssr: false });
 
@@ -48,8 +46,6 @@ export default function Page() {
     <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
       <ImageCrop title={TITLE} description={TOOL.description} />
 
-      <ToolArticle tool={TOOL} guide={TOOL_GUIDES[TOOL.id]} />
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -58,12 +54,6 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      {TOOL.faq && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(TOOL.faq)) }}
-        />
-      )}
     </Box>
   );
 }

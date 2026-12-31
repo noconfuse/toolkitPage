@@ -11,6 +11,10 @@ export function GET() {
     return `### ${cat.label}\n\n${items}`;
   }).join('\n\n');
 
+  const guides = TOOLS.map(
+    (t) => `- [${t.title}使用指南](${SITE_URL}/guides/${t.id}): 使用方法、适用场景、边界与常见问题`,
+  ).join('\n');
+
   const body = `# ${SITE_NAME}
 
 > 一个聚合实用工具的极简站点，主张本地优先，所有能本地完成的操作都在浏览器内完成，用户文件不上传。
@@ -27,12 +31,19 @@ export function GET() {
 
 ${toolsByCategory}
 
+## 使用指南
+
+${guides}
+
 ## 站点信息
 
 - 首页：${SITE_URL}/
 - 工具索引：${SITE_URL}/tools
+- 使用指南：${SITE_URL}/guides
 - 零上传证明：${SITE_URL}/no-upload
 - 关于：${SITE_URL}/about
+- 隐私政策：${SITE_URL}/privacy
+- 使用条款：${SITE_URL}/terms
 
 ## 引用建议
 

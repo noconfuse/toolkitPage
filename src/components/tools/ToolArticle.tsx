@@ -33,17 +33,34 @@ export default function ToolArticle({ tool, guide }: { tool: Tool; guide: ToolGu
       }}
     >
       <Box sx={{ maxWidth: 860, mx: 'auto' }}>
-        {/* 简介 */}
-        {/* 工具主体是 client-only（ssr:false），静态 HTML 里没有工具标题；
-            正文区标题承担每页唯一的 h1（工具本体标题为 h2） */}
-        <Typography
-          id="tool-article-title"
-          component="h1"
-          variant="h3"
-          sx={{ fontSize: { xs: 22, md: 28 }, mb: 2 }}
+        {/* 使用指南页标题 + 返回工具的入口 */}
+        <Stack
+          direction="row"
+          sx={{ alignItems: 'baseline', justifyContent: 'space-between', gap: 2, mb: 2 }}
         >
-          关于{tool.title}
-        </Typography>
+          <Typography
+            id="tool-article-title"
+            component="h1"
+            variant="h3"
+            sx={{ fontSize: { xs: 22, md: 28 } }}
+          >
+            {tool.title}使用指南
+          </Typography>
+          <MuiLink
+            component={NextLink}
+            href={tool.href}
+            underline="hover"
+            sx={{
+              fontSize: 13,
+              fontWeight: 500,
+              color: 'primary.main',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            打开工具 →
+          </MuiLink>
+        </Stack>
         <Stack spacing={1.5} sx={{ mb: 5 }}>
           {guide.intro.map((p, i) => (
             <Typography
