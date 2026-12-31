@@ -31,7 +31,7 @@ export default function Footer() {
             fontFamily: 'var(--font-geist-mono)',
           }}
         >
-          © {new Date().getFullYear()} Zelk · made local
+          © {new Date().getFullYear()} Zelk
         </Typography>
 
         <Box

@@ -297,7 +297,7 @@ export default function AboutPage() {
           color="text.disabled"
           sx={{ display: 'block', fontFamily: 'var(--font-geist-mono)' }}
         >
-          © {new Date().getFullYear()} Zelk · made local
+          © {new Date().getFullYear()} Zelk
         </Typography>
       </Box>
     </Box>
