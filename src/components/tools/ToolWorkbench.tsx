@@ -80,9 +80,10 @@ export interface ToolWorkbenchProps {
 }
 
 // 跟去水印工具一致的对角线棋盘格背景（空状态 Dropzone 用；工具自定义空状态同样引用）
-export const dropzoneBg = `linear-gradient(45deg, rgba(15,31,29,0.05) 25%, transparent 25%), linear-gradient(-45deg, rgba(15,31,29,0.05) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(15,31,29,0.05) 75%), linear-gradient(-45deg, transparent 75%, rgba(15,31,29,0.05) 75%)`;
-export const dropzoneBgSize = '20px 20px';
-export const dropzoneBgPos = '0 0, 0 10px, 10px -10px, 10px 0px';
+// 透明底棋盘格：格子 32px、低对比（0.028），避免密格子在替换图上产生视觉抖动
+export const dropzoneBg = `linear-gradient(45deg, rgba(15,31,29,0.028) 25%, transparent 25%), linear-gradient(-45deg, rgba(15,31,29,0.028) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(15,31,29,0.028) 75%), linear-gradient(-45deg, transparent 75%, rgba(15,31,29,0.028) 75%)`;
+export const dropzoneBgSize = '32px 32px';
+export const dropzoneBgPos = '0 0, 0 16px, 16px -16px, 16px 0px';
 
 // 左右两栏统一内边距（不用太大；移动端稍小）
 const COLUMN_PAD = { px: { xs: 2, md: 3 }, py: { xs: 3, md: 4 } };
@@ -528,7 +529,7 @@ export function SidebarResourceInfo({ data }: { data: ResourceInfoData }) {
   const hasSize = before?.size != null || after?.size != null;
   if (!name && !hasDim && !hasSize && !extra?.length) {
     return (
-      <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         尚未上传资源
       </Typography>
     );
@@ -613,13 +614,13 @@ export function ShortcutList({ items }: { items: { k: string; d: string }[] }) {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            fontSize: 11,
+            fontSize: 12,
           }}
         >
           <Box
             sx={{
               fontFamily: 'var(--font-geist-mono)',
-              fontSize: 10,
+              fontSize: 12,
               color: 'text.secondary',
               bgcolor: 'rgba(15, 31, 29, 0.05)',
               px: 0.75,

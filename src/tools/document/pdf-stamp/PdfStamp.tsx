@@ -584,7 +584,7 @@ export default function PdfStamp({
         <>
           <SidebarTitle>图层 · {layers.length}</SidebarTitle>
           {layers.length === 0 ? (
-            <Typography variant="body2" color="text.disabled" sx={{ py: 1, fontSize: 13 }}>
+            <Typography variant="body2" color="text.secondary" sx={{ py: 1, fontSize: 13 }}>
               还没有叠加层，先在画布上添加图片
             </Typography>
           ) : (
@@ -605,14 +605,14 @@ export default function PdfStamp({
                       display: 'flex', alignItems: 'center', gap: 1,
                     }}
                   >
-                    <Box sx={{ width: 20, flexShrink: 0, fontFamily: 'var(--font-geist-mono)', fontSize: 11, color: 'text.secondary', textAlign: 'right' }}>
+                    <Box sx={{ width: 20, flexShrink: 0, fontFamily: 'var(--font-geist-mono)', fontSize: 12, color: 'text.secondary', textAlign: 'right' }}>
                       {String(i + 1).padStart(2, '0')}
                     </Box>
                     <Box sx={{ flex: 1, minWidth: 0 }}>
                       <Typography variant="body2" sx={{ fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {layer.name}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'var(--font-geist-mono)', fontSize: 10 }}>
+                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}>
                         {Math.round(layer.opacity * 100)}% · {Math.round((layer.rotation * 180) / Math.PI)}°
                       </Typography>
                     </Box>

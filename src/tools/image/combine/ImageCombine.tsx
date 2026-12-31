@@ -25,6 +25,9 @@ import {
   ShortcutList,
   SidebarResourceInfo,
   useContainSize,
+  dropzoneBg,
+  dropzoneBgSize,
+  dropzoneBgPos,
 } from '@/components/tools/ToolWorkbench';
 import {
   CANVAS_W,
@@ -841,7 +844,7 @@ export default function ImageCombine({
           <Box sx={{ mt: 2.5 }}>
             <SidebarTitle>图层 · {layers.length}</SidebarTitle>
             {layers.length === 0 ? (
-              <Typography variant="body2" color="text.disabled" sx={{ py: 0.5, fontSize: 13 }}>
+              <Typography variant="body2" color="text.secondary" sx={{ py: 0.5, fontSize: 13 }}>
                 还没有图层，先添加图片
               </Typography>
             ) : (
@@ -871,7 +874,7 @@ export default function ImageCombine({
                           width: 20,
                           flexShrink: 0,
                           fontFamily: 'var(--font-geist-mono)',
-                          fontSize: 11,
+                          fontSize: 12,
                           color: 'text.secondary',
                           textAlign: 'right',
                         }}
@@ -894,7 +897,7 @@ export default function ImageCombine({
                         <Typography
                           variant="caption"
                           color="text.secondary"
-                          sx={{ fontFamily: 'var(--font-geist-mono)', fontSize: 10 }}
+                          sx={{ fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                         >
                           {MODE_PRESETS.find((m) => m.v === layer.mode)?.label} ·{' '}
                           {Math.round(layer.opacity * 100)}% ·{' '}
@@ -1172,12 +1175,11 @@ export default function ImageCombine({
             overflow: 'hidden',
             border: 1,
             borderColor: 'divider',
-            // 棋盘格 = 透明背景示意（canvas 不填底色，透明区域可见）
-            bgcolor: '#ffffff',
-            backgroundImage:
-              'linear-gradient(45deg, #e6e6e6 25%, transparent 25%), linear-gradient(-45deg, #e6e6e6 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e6e6e6 75%), linear-gradient(-45deg, transparent 75%, #e6e6e6 75%)',
-            backgroundSize: '20px 20px',
-            backgroundPosition: '0 0, 0 10px, 10px -10px, 10px 0px',
+            // 棋盘格 = 透明背景示意（canvas 不填底色，透明区域可见）；与全站共用同一套透明底纹理
+            bgcolor: '#fafaf7',
+            backgroundImage: dropzoneBg,
+            backgroundSize: dropzoneBgSize,
+            backgroundPosition: dropzoneBgPos,
             cursor:
               !selectedLayer
                 ? 'default'

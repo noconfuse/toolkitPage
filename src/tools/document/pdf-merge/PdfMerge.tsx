@@ -197,7 +197,7 @@ function SplitPreview({
                 display: 'block',
                 mt: 0.5,
                 fontFamily: 'var(--font-geist-mono)',
-                fontSize: 11,
+                fontSize: 12,
                 color: isSel || isAnchor ? 'primary.main' : 'text.secondary',
                 fontWeight: isSel || isAnchor ? 600 : 400,
               }}
@@ -407,12 +407,12 @@ export default function PdfMerge({
           {working && progress && progress.total > 0 && (
             <Box>
               <Stack direction="row" sx={{ mb: 0.5, justifyContent: 'space-between' }}>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   {mode === 'merge' ? '合并中…' : '拆分中…'}
                 </Typography>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                 >
                   {progress.done}/{progress.total}
                 </Typography>
@@ -455,7 +455,7 @@ export default function PdfMerge({
                   <Box sx={{ flex: 1 }} />
                   <Typography
                     variant="caption"
-                    sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11, whiteSpace: 'nowrap' }}
+                    sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12, whiteSpace: 'nowrap' }}
                   >
                     {result.kind === 'merge' ? `已合并 ${result.pages} 页` : `已按 ${result.pages} 个区间拆分`} ·{' '}
                     {formatBytes(result.size)}
@@ -581,7 +581,7 @@ export default function PdfMerge({
                 <Typography variant="body2" sx={{ flex: 1, minWidth: 0, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {it.file.name}
                 </Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}>
                   {it.pages} 页
                 </Typography>
                 {mode === 'split' && (
@@ -617,7 +617,7 @@ export default function PdfMerge({
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                   逐页预览（共 {items[0].pages} 页）
                 </Typography>
-                <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   点击两页选中一个拆分区间，可连续选多个；也可直接手动输入
                 </Typography>
               </Stack>

@@ -43,7 +43,7 @@ const SIZES = [256, 512, 1024];
 
 const ColorField = ({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) => (
   <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, width: 56, flexShrink: 0 }}>
+    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, width: 56, flexShrink: 0 }}>
       {label}
     </Typography>
     <input
@@ -60,7 +60,7 @@ const ColorField = ({ label, value, onChange }: { label: string; value: string; 
         cursor: 'pointer',
       }}
     />
-    <Typography variant="caption" sx={{ color: 'text.disabled', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}>
+    <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}>
       {value}
     </Typography>
   </Stack>
@@ -177,7 +177,7 @@ export default function QrCode({
                 </ToggleButton>
               ))}
             </ToggleButtonGroup>
-            <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 11, display: 'block', mt: 0.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mt: 0.5 }}>
               {ERR_LEVELS.find((l) => l.value === level)?.desc}
             </Typography>
           </Box>
@@ -338,7 +338,7 @@ export default function QrCode({
               }}
             >
               <QrCode2Icon sx={{ fontSize: 48, opacity: 0.5 }} />
-              <Typography variant="caption" sx={{ fontSize: 11, textAlign: 'center' }}>
+              <Typography variant="caption" sx={{ fontSize: 12, textAlign: 'center' }}>
                 输入内容后自动生成
               </Typography>
             </Stack>

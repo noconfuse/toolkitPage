@@ -256,7 +256,7 @@ export default function SignatureTool({
                     mx: 'auto',
                   }}
                 />
-                <Box sx={{ fontSize: 11 }}>{p.label}</Box>
+                <Box sx={{ fontSize: 12 }}>{p.label}</Box>
               </Box>
             ))}
           </Stack>
@@ -352,12 +352,12 @@ export default function SignatureTool({
             }}
           />
         ) : (
-          <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 12 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
             {mode === 'draw' ? '在画板手写生成签名' : '输入文字生成签名'}
           </Typography>
         )}
       </Box>
-      <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 11, display: 'block', mt: 0.75 }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mt: 0.75 }}>
         导出前自动裁掉四周留白，仅保留笔迹本身。
       </Typography>
     </Box>
@@ -462,7 +462,7 @@ export default function SignatureTool({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'text.disabled',
+                  color: 'text.secondary',
                   fontSize: 13,
                   pointerEvents: 'none',
                 }}

@@ -563,7 +563,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
               />
             </Button>
           </Stack>
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, mt: 0.5 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, mt: 0.5 }}>
             支持 PNG / JPG / WebP / GIF / BMP / AVIF
           </Typography>
         </Box>
@@ -592,7 +592,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                 <ToggleButton value="exact">精确</ToggleButton>
                 <ToggleButton value="perceptual">近似</ToggleButton>
               </ToggleButtonGroup>
-              <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10, display: 'block', mt: 1 }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mt: 1 }}>
                 {mode === 'exact'
                   ? '仅按文件 MD5 判定字节完全一致的重复。'
                   : '仅按感知哈希判定内容相近的重复（不同压缩/缩放/格式）。'}
@@ -613,7 +613,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                 onChange={(_, v) => setThreshold(v as number)}
                 valueLabelDisplay="auto"
               />
-              <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10, display: 'block' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block' }}>
                 阈值越小越严格（0 仅判完全一致），越大越宽松（可能误判）。
               </Typography>
             </Box>
@@ -679,12 +679,12 @@ export default function ImageDedupe({ title, description }: { title: string; des
           {working && progress && (
             <Box>
               <Stack direction="row" sx={{ mb: 0.5, justifyContent: 'space-between' }}>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   {progress.currentId ? '正在检测…' : '收尾中…'}
                 </Typography>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                 >
                   {progress.done}/{progress.total}
                 </Typography>
@@ -722,7 +722,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                   sx={{
                     color: removedCount > 0 ? 'warning.main' : 'success.main',
                     fontFamily: 'var(--font-geist-mono)',
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
                   {removedCount > 0
@@ -844,16 +844,16 @@ export default function ImageDedupe({ title, description }: { title: string; des
                     fontFamily: 'var(--font-geist-mono)',
                     color: 'warning.main',
                     fontWeight: 600,
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
                   重复组 #{gi + 1}
                 </Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   {group.length} 张 · 保留 {group.filter((e) => e.keep).length} 张
                 </Typography>
                 <Box sx={{ flex: 1 }} />
-                <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   点击缩略图设为保留
                 </Typography>
               </Stack>
@@ -896,7 +896,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                         px: 0.5,
                         py: 0.25,
                         textAlign: 'center',
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: 600,
                         color: e.keep ? 'success.main' : 'text.disabled',
                         bgcolor: e.keep ? 'rgba(46,125,50,0.08)' : 'transparent',
@@ -968,7 +968,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                     mt: 0.25,
                     color: 'text.secondary',
                     fontFamily: 'var(--font-geist-mono)',
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
                   <span>
@@ -986,7 +986,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                       sx={{
                         color: 'warning.main',
                         fontFamily: 'var(--font-geist-mono)',
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: 600,
                       }}
                     >
@@ -998,7 +998,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                       sx={{
                         color: 'success.main',
                         fontFamily: 'var(--font-geist-mono)',
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: 600,
                       }}
                     >
@@ -1010,7 +1010,7 @@ export default function ImageDedupe({ title, description }: { title: string; des
                       size="small"
                       variant={e.keep ? 'contained' : 'outlined'}
                       color={e.keep ? 'success' : 'inherit'}
-                      sx={{ minWidth: 0, px: 1, fontSize: 11, py: 0.25 }}
+                      sx={{ minWidth: 0, px: 1, fontSize: 12, py: 0.25 }}
                       onClick={() => setKeeper(e.groupId!, e.id)}
                     >
                       {e.keep ? '保留' : '设为保留'}

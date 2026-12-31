@@ -107,7 +107,7 @@ export default function ToolArticle({ tool, guide }: { tool: Tool; guide: ToolGu
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontFamily: 'var(--font-geist-mono)',
-                  fontSize: 11,
+                  fontSize: 12,
                   color: 'primary.main',
                 }}
               >

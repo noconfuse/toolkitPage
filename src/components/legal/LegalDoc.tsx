@@ -56,7 +56,7 @@ export default function LegalDoc({
           sx={{
             display: 'block',
             mt: 1.5,
-            color: 'text.disabled',
+            color: 'text.secondary',
             fontFamily: 'var(--font-geist-mono)',
           }}
         >

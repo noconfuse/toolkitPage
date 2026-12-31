@@ -1,12 +1,12 @@
 import * as React from 'react';
-import ImageIcon from '@mui/icons-material/Image';
-import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
-import QrCode2Icon from '@mui/icons-material/QrCode2';
-import CropIcon from '@mui/icons-material/Crop';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
-import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import GestureIcon from '@mui/icons-material/Gesture';
+import ImageIcon from '@mui/icons-material/ImageOutlined';
+import SwapHorizIcon from '@mui/icons-material/SwapHorizOutlined';
+import QrCode2Icon from '@mui/icons-material/QrCode2Outlined';
+import CropIcon from '@mui/icons-material/CropOutlined';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdfOutlined';
+import AutoFixHighIcon from '@mui/icons-material/AutoFixHighOutlined';
+import ContentCopyIcon from '@mui/icons-material/ContentCopyOutlined';
+import GestureIcon from '@mui/icons-material/GestureOutlined';
 
 export type ToolId = string;
 

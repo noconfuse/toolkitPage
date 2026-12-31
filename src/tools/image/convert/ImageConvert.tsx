@@ -406,12 +406,12 @@ export default function ImageConvert({
           {working && progress && progress.total > 1 && (
             <Box>
               <Stack direction="row" sx={{ mb: 0.5, justifyContent: 'space-between' }}>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   {progress.currentId ? '正在转换…' : '收尾中…'}
                 </Typography>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                 >
                   {progress.done}/{progress.total}
                 </Typography>
@@ -503,7 +503,7 @@ export default function ImageConvert({
               onChange={handleAdd}
             />
           </Button>
-          <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 11, mt: 0.5 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, mt: 0.5 }}>
             保持原尺寸
           </Typography>
         </Box>
@@ -570,7 +570,7 @@ export default function ImageConvert({
                   >
                     {it.name}
                   </Typography>
-                  <Typography variant="caption" sx={{ color: 'text.disabled', fontFamily: 'var(--font-geist-mono)', fontSize: 10, flexShrink: 0 }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12, flexShrink: 0 }}>
                     {LABEL[it.kind]} · {it.origWidth}×{it.origHeight}
                   </Typography>
                 </Stack>
@@ -596,7 +596,7 @@ export default function ImageConvert({
                     sx={{
                       color: it.outSize !== undefined ? 'primary.main' : 'text.disabled',
                       fontFamily: 'var(--font-geist-mono)',
-                      fontSize: 11,
+                      fontSize: 12,
                     }}
                   >
                     {progress?.currentId === it.id ? (
@@ -618,7 +618,7 @@ export default function ImageConvert({
                 {it.corrupt && (
                   <Typography
                     variant="caption"
-                    sx={{ color: 'warning.main', fontSize: 11, display: 'block', mt: 0.5 }}
+                    sx={{ color: 'warning.main', fontSize: 12, display: 'block', mt: 0.5 }}
                   >
                     原文件已损坏，输出为不完整内容
                   </Typography>

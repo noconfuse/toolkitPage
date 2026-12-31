@@ -344,7 +344,7 @@ export default function BackgroundReplace({
                 {phase === 'processing' && (
                   <Typography
                     variant="caption"
-                    sx={{ color: 'text.disabled', fontFamily: 'var(--font-geist-mono)' }}
+                    sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)' }}
                   >
                     {elapsedStr || '0s'}
                   </Typography>

@@ -84,7 +84,7 @@ const theme = createTheme({
     button: { textTransform: 'none', fontWeight: 500, letterSpacing: 0 },
     overline: {
       letterSpacing: 1.5,
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
       textTransform: 'uppercase',
     },

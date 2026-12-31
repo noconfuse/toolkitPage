@@ -521,7 +521,7 @@ export default function ImageResize({
               value={settings.fw}
               onChange={(e) => setNum('fw', e.target.value)}
             />
-            <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               ×
             </Typography>
             <TextField
@@ -536,7 +536,7 @@ export default function ImageResize({
         </Box>
       )}
 
-      <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10, display: 'block', mt: 1.5 }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, display: 'block', mt: 1.5 }}>
         百分比 / 按宽 / 按高保持宽高比；「宽高」按指定尺寸拉伸。保持原格式。
       </Typography>
     </Box>
@@ -590,7 +590,7 @@ export default function ImageResize({
               onChange={handleAdd}
             />
           </Button>
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, mt: 0.5 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, mt: 0.5 }}>
             保持原格式，自动按所选尺寸调整
           </Typography>
         </Box>
@@ -622,12 +622,12 @@ export default function ImageResize({
           {working && progress && (
             <Box>
               <Stack direction="row" sx={{ mb: 0.5, justifyContent: 'space-between' }}>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   {progress.currentId ? '正在调整…' : '收尾中…'}
                 </Typography>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                 >
                   {progress.done}/{progress.total}
                 </Typography>
@@ -660,7 +660,7 @@ export default function ImageResize({
                   sx={{
                     color: 'text.secondary',
                     fontFamily: 'var(--font-geist-mono)',
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
                   {items.filter((x) => x.outBlob).length} 张已调整 ·{' '}
@@ -764,7 +764,7 @@ export default function ImageResize({
                     mt: 0.25,
                     color: 'text.secondary',
                     fontFamily: 'var(--font-geist-mono)',
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
                   <span>{it.kind.toUpperCase()}</span>
@@ -796,7 +796,7 @@ export default function ImageResize({
                     sx={{
                       color: 'text.secondary',
                       fontFamily: 'var(--font-geist-mono)',
-                      fontSize: 11,
+                      fontSize: 12,
                     }}
                   >
                     原 {formatBytes(it.origSize)}
@@ -806,7 +806,7 @@ export default function ImageResize({
                     sx={{
                       color: it.outSize !== undefined ? 'primary.main' : 'text.disabled',
                       fontFamily: 'var(--font-geist-mono)',
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 500,
                     }}
                   >

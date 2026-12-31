@@ -257,7 +257,7 @@ export default function SignMobile() {
         }}
       >
         <Box sx={pill}>
-          <Typography sx={{ fontSize: 11, color: 'text.secondary' }}>仅本机 · 不上传</Typography>
+          <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>仅本机 · 不上传</Typography>
         </Box>
       </Box>
 

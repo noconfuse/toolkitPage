@@ -111,7 +111,7 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
                         gap: 1,
                         pl: 5.25,
                         pr: 2,
-                        py: 0.6,
+                        py: 0.85,
                         textDecoration: 'none',
                         color: active ? 'primary.main' : 'text.secondary',
                         fontSize: 13,
@@ -142,7 +142,7 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
                           <Typography
                             component="span"
                             variant="caption"
-                            sx={{ ml: 0.5, color: 'text.disabled', fontSize: 10 }}
+                            sx={{ ml: 0.5, color: 'text.secondary', fontSize: 12 }}
                           >
                             即将
                           </Typography>

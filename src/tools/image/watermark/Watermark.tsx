@@ -855,12 +855,12 @@ export default function WatermarkTool({
           {working && progress && (
             <Box>
               <Stack direction="row" sx={{ mb: 0.5, justifyContent: 'space-between' }}>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   正在导出…
                 </Typography>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                 >
                   {progress.done}/{progress.total}
                 </Typography>
@@ -894,7 +894,7 @@ export default function WatermarkTool({
             >
               将此配置应用到全部图片
             </Button>
-            <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}>
               {items.length} 张 · {formatBytes(totalSize)}
             </Typography>
             <Box sx={{ flex: 1 }} />
@@ -954,7 +954,7 @@ export default function WatermarkTool({
             选择图片
             <input type="file" accept="image/*" multiple hidden onChange={handleAdd} />
           </Button>
-          <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 11, mt: 0.5 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, mt: 0.5 }}>
             每张图可独立设置水印
           </Typography>
         </Box>

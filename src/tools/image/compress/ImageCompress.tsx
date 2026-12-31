@@ -690,7 +690,7 @@ export default function ImageCompress({
               />
             </Button>
           </Stack>
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11, mt: 0.5 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, mt: 0.5 }}>
             保留原格式 · 拖入文件夹时保留目录结构
           </Typography>
         </Box>
@@ -722,11 +722,11 @@ export default function ImageCompress({
           <Stack spacing={0.75} sx={{ mt: 1.25 }}>
             <Typography
               variant="caption"
-              sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+              sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
             >
               {COMPRESS_LEVELS[level].hint}
             </Typography>
-            <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10, lineHeight: 1.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12, lineHeight: 1.5 }}>
               保持原格式与原尺寸；切换等级会重新压缩。
             </Typography>
           </Stack>
@@ -753,12 +753,12 @@ export default function ImageCompress({
           {working && progress && (
             <Box>
               <Stack direction="row" sx={{ mb: 0.5, justifyContent: 'space-between' }}>
-                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 11 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: 12 }}>
                   {progress.currentId ? '正在压缩…' : '收尾中…'}
                 </Typography>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+                  sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 12 }}
                 >
                   {progress.done}/{progress.total}
                 </Typography>
@@ -786,7 +786,7 @@ export default function ImageCompress({
                     variant="caption"
                     sx={{
                       color: 'text.secondary',
-                      fontSize: 11,
+                      fontSize: 12,
                       display: 'block',
                       mt: 0.25,
                       overflow: 'hidden',
@@ -842,7 +842,7 @@ export default function ImageCompress({
                   sx={{
                     color: savedPct > 0 ? 'success.main' : 'text.secondary',
                     fontFamily: 'var(--font-geist-mono)',
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
                   共节省 {formatBytes(Math.max(0, totalOrig - totalOut))} ·{' '}
@@ -950,7 +950,7 @@ export default function ImageCompress({
                         mt: 0.25,
                         color: 'text.secondary',
                         fontFamily: 'var(--font-geist-mono)',
-                        fontSize: 11,
+                        fontSize: 12,
                       }}
                     >
                       <span>{it.kind.toUpperCase()}</span>
@@ -982,7 +982,7 @@ export default function ImageCompress({
                         sx={{
                           color: 'text.secondary',
                           fontFamily: 'var(--font-geist-mono)',
-                          fontSize: 11,
+                          fontSize: 12,
                         }}
                       >
                         原 {formatBytes(it.origSize)}
@@ -990,9 +990,9 @@ export default function ImageCompress({
                       <Typography
                         variant="caption"
                         sx={{
-                          color: it.outSize !== undefined ? 'primary.main' : 'text.disabled',
+                          color: it.outSize !== undefined ? 'primary.main' : 'text.secondary',
                           fontFamily: 'var(--font-geist-mono)',
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: 500,
                         }}
                       >
@@ -1017,7 +1017,7 @@ export default function ImageCompress({
                           sx={{
                             color: saved > 0 ? 'success.main' : 'text.disabled',
                             fontFamily: 'var(--font-geist-mono)',
-                            fontSize: 11,
+                            fontSize: 12,
                           }}
                         >
                           {saved > 0 ? `−${saved}%` : saved < 0 ? `+${-saved}%` : '±0%'}
@@ -1029,7 +1029,7 @@ export default function ImageCompress({
                         variant="caption"
                         sx={{
                           color: '#d32f2f',
-                          fontSize: 11,
+                          fontSize: 12,
                           display: 'block',
                           mt: 0.5,
                           overflow: 'hidden',
@@ -1045,7 +1045,7 @@ export default function ImageCompress({
                         variant="caption"
                         sx={{
                           color: 'warning.main',
-                          fontSize: 11,
+                          fontSize: 12,
                           display: 'block',
                           mt: 0.5,
                         }}

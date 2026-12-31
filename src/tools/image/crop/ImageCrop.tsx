@@ -619,7 +619,7 @@ export default function ImageCrop({
               </Typography>
               <Typography variant="body2">
                 {Math.round(rect.w)} × {Math.round(rect.h)} px
-                <Typography component="span" variant="caption" sx={{ color: 'text.disabled', ml: 0.75 }}>
+                <Typography component="span" variant="caption" sx={{ color: 'text.secondary', ml: 0.75 }}>
                   （原图 {nat.w} × {nat.h}）
                 </Typography>
               </Typography>
@@ -724,7 +724,7 @@ export default function ImageCrop({
                   left: -1.5,
                   bgcolor: 'rgba(0,0,0,0.65)',
                   color: '#fff',
-                  fontSize: 11,
+                  fontSize: 12,
                   lineHeight: 1.4,
                   px: 0.75,
                   py: 0.25,
@@ -796,7 +796,7 @@ export default function ImageCrop({
               borderRadius: 0.5,
               bgcolor: 'rgba(255,255,255,0.85)',
               fontFamily: 'var(--font-geist-mono)',
-              fontSize: 10,
+              fontSize: 12,
               color: 'text.secondary',
             }}
           >

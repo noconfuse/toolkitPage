@@ -79,7 +79,7 @@ export default function FlowPill({ images }: { images: FlowImage[] }) {
             size="small"
             sx={{
               height: 20,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 600,
               color: '#0f3d3a',
               bgcolor: 'rgba(255,255,255,0.92)',
@@ -90,7 +90,7 @@ export default function FlowPill({ images }: { images: FlowImage[] }) {
         <KeyboardArrowDownIcon sx={{ fontSize: 20, opacity: 0.85, flexShrink: 0 }} />
       </Box>
 
-      <Typography variant="caption" sx={{ color: 'text.disabled', display: 'block', mt: 1 }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1 }}>
         选择下一步工具，产物将自动传入，无需重新上传
       </Typography>
 
@@ -134,7 +134,7 @@ export default function FlowPill({ images }: { images: FlowImage[] }) {
                   <Chip
                     label={`${images.length} 张 → 1 张`}
                     size="small"
-                    sx={{ height: 20, fontSize: 11, '& .MuiChip-label': { px: 0.75 } }}
+                    sx={{ height: 20, fontSize: 12, '& .MuiChip-label': { px: 0.75 } }}
                   />
                 ) : null}
               </Stack>
