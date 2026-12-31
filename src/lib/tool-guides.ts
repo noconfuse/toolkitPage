@@ -75,9 +75,9 @@ export const TOOL_GUIDES: Record<ToolId, ToolGuide> = {
     ],
     steps: [
       '把一张或多张 PNG / JPEG / WebP 图片拖进页面。',
-      '按需调整压缩强度或质量参数。',
-      '等待浏览器逐张重新编码，右侧显示每张压缩前后的体积。',
-      '一键下载压缩后的图片，或打包成 ZIP。',
+      '在右栏选压缩等级：标准（默认）/ 更小 / 画质，切换后自动重压。',
+      '等待浏览器逐张重新编码，列表里显示每张压缩前后的体积。',
+      '单张直接点「下载图片」，多张或带目录结构点「打包 ZIP」。',
     ],
     scenarios: [
       { title: '网站图片瘦身', desc: '把文章配图、商品图批量压缩后再上传，加快页面加载。' },
@@ -85,7 +85,8 @@ export const TOOL_GUIDES: Record<ToolId, ToolGuide> = {
       { title: '聊天发送前压缩', desc: '把相册里的大图压小再发，省流量也更快。' },
     ],
     tips: [
-      '已经优化过的图标、截图类图片本身空间有限，压缩后体积变化可能不明显；照片类图片通常能显著变小。',
+      '标准：PNG 256 色量化 · JPG 75 · WebP 0.75；更小：PNG 128 色 · JPG 60 · WebP 0.60；画质：PNG 无损 · JPG 88 · WebP 0.90。',
+      '已经优化过的图标、截图类图片空间有限，压缩后变化可能不明显；照片类通常能显著变小。',
       '压缩保留原格式：PNG 仍输出 PNG，JPEG 仍输出 JPEG，不会偷换成别的格式。',
     ],
     related: ['image-resize', 'image-convert', 'image-crop'],

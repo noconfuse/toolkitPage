@@ -365,7 +365,8 @@ export function ToolWorkbench({
                   </Tooltip>
                 )}
               </Stack>
-            )}          </Box>
+            )}
+          </Box>
 
           {/* 资源操作区：flex:1 占满左栏剩余空间，功能按钮行因此始终贴底 */}
           <Box sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>

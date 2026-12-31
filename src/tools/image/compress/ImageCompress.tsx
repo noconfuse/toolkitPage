@@ -37,6 +37,8 @@ import {
 } from '@/components/tools/ToolWorkbench';
 import FlowPill from '@/components/tools/FlowPill';
 import LibImageQuant from 'libimagequant-wasm';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { getMozJpeg } from '../_lib/encoders';
 import { useFlowInput, flowImagesToFiles, makeFlowImage, type FlowImage } from '@/lib/flow';
 
@@ -143,15 +145,24 @@ const loadImage = (src: string): Promise<HTMLImageElement> =>
     i.src = src;
   });
 
-// ---- 一次性最佳实践参数（经 /tests/imgs 真实图片实测选定）----
+// ---- 压缩等级参数 ----
 // 注意：libimagequant-wasm 存在「quality 与 maxColors 同时设置即崩溃」的 bug
-// （实测 Unknown error，大图必现），因此参数只用 maxColors（256 = pngquant 默认），
-// 绝不同时传 quality。
-const PNG_QUANTIZE_OPTS = { speed: 3, maxColors: 256 };
-// MozJPEG 质量 75：感知质量≈浏览器 canvas q0.8，但体积明显更小（实测 −28% vs −12%）
-const JPEG_QUALITY = 75;
-// WebP：浏览器原生 libwebp 编码（实测 −13%）
-const WEBP_QUALITY = 0.75;
+// （实测 Unknown error，大图必现），因此参数只用 maxColors，绝不同时传 quality。
+const PNG_QUANTIZE_OPTS = { speed: 3, maxColors: 256 }; // 损坏 PNG 回退量化用的固定参数
+
+type CompressLevel = 'balanced' | 'smaller' | 'quality';
+
+// 三档：标准（默认，经真实图片实测的平衡点）/ 更小（更强量化）/ 画质（PNG 无损、JPG/WebP 高质量）。
+// pngColors = null 表示 PNG 不做调色板量化，只走 oxipng 无损优化。
+const COMPRESS_LEVELS: Record<
+  CompressLevel,
+  { label: string; hint: string; pngColors: number | null; jpegQuality: number; webpQuality: number; oxipngLevel: number }
+> = {
+  balanced: { label: '标准', hint: 'PNG 256 色量化 · JPG 75 · WebP 0.75', pngColors: 256, jpegQuality: 75, webpQuality: 0.75, oxipngLevel: 2 },
+  smaller: { label: '更小', hint: 'PNG 128 色量化 · JPG 60 · WebP 0.60', pngColors: 128, jpegQuality: 60, webpQuality: 0.6, oxipngLevel: 4 },
+  quality: { label: '画质', hint: 'PNG 无损优化 · JPG 88 · WebP 0.90', pngColors: null, jpegQuality: 88, webpQuality: 0.9, oxipngLevel: 4 },
+};
+const LEVEL_ORDER: CompressLevel[] = ['balanced', 'smaller', 'quality'];
 
 // libimagequant 单例（懒加载）
 // 注意：库默认把 Worker 内嵌为 data URL，worker 内 `new URL("./wasm/...")` 无法解析会报
@@ -183,7 +194,8 @@ const readPngInfo = (bytes: Uint8Array): { bitDepth: number; colorType: number }
 // keptOriginal=true 表示回退结果比原文件还大，已保留原文件（压缩工具不产出更大的结果）。
 type CompressResult = { blob: Blob; corrupt: boolean; keptOriginal?: boolean };
 
-const compressOne = async (it: Item): Promise<CompressResult> => {
+const compressOne = async (it: Item, level: CompressLevel): Promise<CompressResult> => {
+  const opts = COMPRESS_LEVELS[level];
   // ① 解码（所有格式一致）
   const img = await loadImage(it.dataUrl);
   const w = img.naturalWidth;
@@ -205,7 +217,7 @@ const compressOne = async (it: Item): Promise<CompressResult> => {
       canvas.toBlob(
         (b) => (b ? resolve(b) : reject(new Error('JPEG 编码失败'))),
         'image/jpeg',
-        JPEG_QUALITY / 100,
+        opts.jpegQuality / 100,
       );
     });
 
@@ -244,10 +256,10 @@ const compressOne = async (it: Item): Promise<CompressResult> => {
     const lossless =
       info !== null && (info.bitDepth !== 8 || info.colorType === 0 || info.colorType === 3 || info.colorType === 4);
     if (lossless) {
-      // 索引色 / 灰度图：已是调色板格式，再量化只会变大 → oxipng 无损重压缩（level 2 实测 −8%)
+      // 索引色 / 灰度图：已是调色板格式，再量化只会变大 → oxipng 无损重压缩
       try {
         const { optimise } = await getOxipng();
-        const out = await optimise(await it.file.arrayBuffer(), { level: 2 });
+        const out = await optimise(await it.file.arrayBuffer(), { level: opts.oxipngLevel });
         return { blob: new Blob([out], { type: 'image/png' }), corrupt: false };
       } catch (e) {
         // 截断/损坏的 PNG 会让 oxipng 的 wasm 解码 panic（unwrap_throw failed）→ 回退量化 PNG
@@ -256,17 +268,30 @@ const compressOne = async (it: Item): Promise<CompressResult> => {
         return { blob, corrupt: true, keptOriginal };
       }
     }
-    // 真彩 PNG：调色板量化，一次成型（libimagequant 运行在自己的 worker 里，不阻塞主线程）。
+    // 画质档：真彩 PNG 不做调色板量化，只走 oxipng 无损优化（体积省得少，但像素完全不变）
+    if (opts.pngColors === null) {
+      try {
+        const { optimise } = await getOxipng();
+        const out = await optimise(await it.file.arrayBuffer(), { level: opts.oxipngLevel });
+        return { blob: new Blob([out], { type: 'image/png' }), corrupt: false };
+      } catch (e) {
+        console.warn('[ImageCompress] oxipng 无损优化失败，回退量化 PNG:', it.name, e);
+        const { blob, keptOriginal } = await fallbackPng();
+        return { blob, corrupt: true, keptOriginal };
+      }
+    }
+    // 真彩 PNG：调色板量化（libimagequant 运行在自己的 worker 里，不阻塞主线程）。
     // 优先量化原文件字节（worker 内解码，快）；若 wasm 解码器不支持该 PNG
     // （interlaced / 16bit 等）会抛错，回退到 canvas 解码的 RGBA 走 quantizeImageData。
+    const quantizeOpts = { speed: 3, maxColors: opts.pngColors };
     const quantizer = await getQuantizer();
     try {
-      const result = await quantizer.quantizePng(it.file, PNG_QUANTIZE_OPTS);
+      const result = await quantizer.quantizePng(it.file, quantizeOpts);
       return { blob: new Blob([new Uint8Array(result.pngBytes)], { type: 'image/png' }), corrupt: false };
     } catch {
       console.warn('[ImageCompress] wasm 无法解码该 PNG，回退 RGBA 量化:', it.name);
       try {
-        const result = await quantizer.quantizeImageData(ctx.getImageData(0, 0, w, h), PNG_QUANTIZE_OPTS);
+        const result = await quantizer.quantizeImageData(ctx.getImageData(0, 0, w, h), quantizeOpts);
         return { blob: new Blob([new Uint8Array(result.pngBytes)], { type: 'image/png' }), corrupt: false };
       } catch (e) {
         // 量化也失败（如截断图）→ 回退量化 PNG（含安全网）
@@ -281,7 +306,7 @@ const compressOne = async (it: Item): Promise<CompressResult> => {
     // MozJPEG：与 tinyjpg 同源的编码器，同视觉档位下比浏览器 canvas 小得多
     try {
       const { encode } = await getMozJpeg();
-      const out = await encode(ctx.getImageData(0, 0, w, h), { quality: JPEG_QUALITY });
+      const out = await encode(ctx.getImageData(0, 0, w, h), { quality: opts.jpegQuality });
       return { blob: new Blob([out], { type: 'image/jpeg' }), corrupt: false };
     } catch (e) {
       // 截断/损坏的 JPG 会让 MozJPEG 的 wasm 解码 panic → 回退 canvas JPEG
@@ -298,7 +323,7 @@ const compressOne = async (it: Item): Promise<CompressResult> => {
 
   // WebP：浏览器原生 libwebp 编码（canvas + toBlob，宽容）
   const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob 失败'))), 'image/webp', WEBP_QUALITY);
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob 失败'))), 'image/webp', opts.webpQuality);
   });
   return { blob, corrupt: false };
 };
@@ -314,6 +339,12 @@ export default function ImageCompress({
   const [working, setWorking] = React.useState(false);
   const [progress, setProgress] = React.useState<Progress | null>(null);
   const [, setError] = React.useState<string | null>(null);
+  // 压缩等级：默认「标准」；切换后对已有图片自动重压一次
+  const [level, setLevel] = React.useState<CompressLevel>('balanced');
+  const levelRef = React.useRef<CompressLevel>(level);
+  React.useEffect(() => {
+    levelRef.current = level;
+  }, [level]);
 
   // 文件名后缀：.jpg/.jpeg/.png/.webp
   const extOf = (name: string, k: ImgKind): string => {
@@ -443,7 +474,7 @@ export default function ImageCompress({
         const src = list[i];
         setProgress({ total: list.length, done: i, currentId: src.id });
         try {
-          const { blob, corrupt, keptOriginal } = await compressOne(src);
+          const { blob, corrupt, keptOriginal } = await compressOne(src, levelRef.current);
           const url = URL.createObjectURL(blob);
           // 尺寸保持原样，仅重编码
           out[i] = {
@@ -478,6 +509,17 @@ export default function ImageCompress({
       }
     }
   };
+
+  // 切换压缩等级 → 对已有图片自动重压（首次挂载不触发）
+  const levelInitedRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!levelInitedRef.current) {
+      levelInitedRef.current = true;
+      return;
+    }
+    if (itemsRef.current.length > 0) void recompress();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [level]);
 
   // 卸载时释放 url
   React.useEffect(() => {
@@ -533,6 +575,11 @@ export default function ImageCompress({
   const totalOrig = items.reduce((s, it) => s + it.origSize, 0);
   const totalOut = items.reduce((s, it) => s + (it.outSize ?? 0), 0);
   const hasOut = items.some((it) => it.outBlob);
+  // 只有一个输出且不在子目录里时，主按钮直接是「下载图片」；多张或带目录结构才打包 ZIP
+  const singleOut = (() => {
+    const done = items.filter((it): it is Item & { outBlob: Blob } => !!(it.done && it.outBlob));
+    return done.length === 1 && !done[0].relPath.includes('/') ? done[0] : null;
+  })();
   const savedPct = totalOut > 0 ? Math.max(0, Math.round((1 - totalOut / Math.max(totalOrig, 1)) * 100)) : 0;
   // 处理失败项（用于底部结果总结）
   const failedItems = items.filter((it) => it.done && it.failed);
@@ -651,23 +698,36 @@ export default function ImageCompress({
       usage={
         <TipCard
           icon={<UploadFileIcon />}
-          text="上传 PNG / JPG / WebP 图片，自动选择最优压缩方式，保留原格式与尺寸，无需手动调参。"
+          text="上传 PNG / JPG / WebP 图片，保留原格式与尺寸；右栏可选压缩等级（标准 / 更小 / 画质），切换后自动重压。"
         />
       }
       config={
         <Box>
-          <SidebarTitle>压缩策略</SidebarTitle>
-          <Stack spacing={1}>
-            <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                保留格式
-              </Typography>
-              <Typography variant="caption" sx={{ color: 'text.primary', fontFamily: 'var(--font-geist-mono)' }}>
-                原 → 原
-              </Typography>
-            </Box>
-            <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10 }}>
-              自动选择最优压缩方式，保留原格式与尺寸，无需手动调参。
+          <SidebarTitle>压缩等级</SidebarTitle>
+          <ToggleButtonGroup
+            exclusive
+            size="small"
+            fullWidth
+            value={level}
+            onChange={(_, v) => {
+              if (v) setLevel(v as CompressLevel);
+            }}
+          >
+            {LEVEL_ORDER.map((k) => (
+              <ToggleButton key={k} value={k} sx={{ fontSize: 12, py: 0.5 }}>
+                {COMPRESS_LEVELS[k].label}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+          <Stack spacing={0.75} sx={{ mt: 1.25 }}>
+            <Typography
+              variant="caption"
+              sx={{ color: 'text.secondary', fontFamily: 'var(--font-geist-mono)', fontSize: 11 }}
+            >
+              {COMPRESS_LEVELS[level].hint}
+            </Typography>
+            <Typography variant="caption" sx={{ color: 'text.disabled', fontSize: 10, lineHeight: 1.5 }}>
+              保持原格式与原尺寸；切换等级会重新压缩。
             </Typography>
           </Stack>
         </Box>
@@ -789,15 +849,27 @@ export default function ImageCompress({
                   {savedPct > 0 ? `−${savedPct}%` : '±0%'}
                 </Typography>
               )}
-              <Button
-                variant="contained"
-                size="small"
-                onClick={downloadAll}
-                disabled={!hasOut || working}
-                startIcon={<FolderZipIcon sx={{ fontSize: 16 }} />}
-              >
-                打包 ZIP
-              </Button>
+              {singleOut ? (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => downloadOne(singleOut)}
+                  disabled={working}
+                  startIcon={<DownloadIcon sx={{ fontSize: 16 }} />}
+                >
+                  下载图片
+                </Button>
+              ) : (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={downloadAll}
+                  disabled={!hasOut || working}
+                  startIcon={<FolderZipIcon sx={{ fontSize: 16 }} />}
+                >
+                  打包 ZIP
+                </Button>
+              )}
             </Stack>
           )}
         </Stack>

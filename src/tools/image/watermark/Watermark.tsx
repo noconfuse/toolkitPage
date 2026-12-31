@@ -625,6 +625,11 @@ export default function WatermarkTool({
   };
 
   const hasOut = items.some((it) => it.outBlob);
+  // 只有一张图产出时，主按钮直接「下载图片」；多张才打包 ZIP
+  const singleOut = (() => {
+    const done = items.filter((it) => !!it.outBlob);
+    return done.length === 1 ? done[0] : null;
+  })();
   const totalSize = items.reduce((s, it) => s + it.origSize, 0);
   const cfg = selectedItem?.cfg;
 
@@ -893,15 +898,27 @@ export default function WatermarkTool({
               {items.length} 张 · {formatBytes(totalSize)}
             </Typography>
             <Box sx={{ flex: 1 }} />
-            <Button
-              variant="contained"
-              size="small"
-              onClick={() => void downloadAll()}
-              disabled={!hasOut || working}
-              startIcon={<FolderZipIcon sx={{ fontSize: 16 }} />}
-            >
-              打包 ZIP
-            </Button>
+            {singleOut ? (
+              <Button
+                variant="contained"
+                size="small"
+                onClick={() => void downloadOne(singleOut)}
+                disabled={working}
+                startIcon={<DownloadIcon sx={{ fontSize: 16 }} />}
+              >
+                下载图片
+              </Button>
+            ) : (
+              <Button
+                variant="contained"
+                size="small"
+                onClick={() => void downloadAll()}
+                disabled={!hasOut || working}
+                startIcon={<FolderZipIcon sx={{ fontSize: 16 }} />}
+              >
+                打包 ZIP
+              </Button>
+            )}
           </Stack>
         </Stack>
       }

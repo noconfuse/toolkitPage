@@ -164,7 +164,14 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
     // 侧边栏贴左顶到上下两边，右侧内容区自己加内边距。
     // 不用 gap：主内容区已有左右 padding，再加 gap 会让间隔过大。
     // minHeight 撑满视口剩余高度（56 = 导航栏高），侧边栏 stretch 后边框线延伸到页面底部。
-    <Box sx={{ display: 'flex', alignItems: 'stretch', minHeight: 'calc(100vh - 56px)' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'stretch',
+        // 移动端不锁定最小高度：内容自然收尾，避免工具页与右栏之间出现大段空白
+        minHeight: { xs: 'auto', lg: 'calc(100vh - 56px)' },
+      }}
+    >
       {/* 移动端：汉堡按钮 */}
       <IconButton
         onClick={() => setMobileOpen(true)}
@@ -212,7 +219,16 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
       {/* 主内容区：内边距由各页面/工具骨架自行控制（工具页交给 ToolWorkbench 两栏统一 padding）。
           flex column 让页面根容器（flex: 1）撑满与侧边栏相同的高度，
           工具内容列因此能与侧边栏边框线一样延伸到页面底部 */}
-      <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      <Box
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          // 移动端给右下角固定菜单按钮留出高度，底部内容不被遮住
+          pb: { xs: 8, lg: 0 },
+        }}
+      >
         {children}
       </Box>
     </Box>

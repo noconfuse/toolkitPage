@@ -379,6 +379,11 @@ export default function ImageResize({
   const totalOrig = items.reduce((s, it) => s + it.origSize, 0);
   const totalOut = items.reduce((s, it) => s + (it.outSize ?? 0), 0);
   const hasOut = items.some((it) => it.outBlob);
+  // 只有一张图产出时，主按钮直接「下载图片」；多张才打包 ZIP
+  const singleOut = (() => {
+    const done = items.filter((it) => !!it.outBlob);
+    return done.length === 1 ? done[0] : null;
+  })();
 
   // 结果态串流出口：把已完成项还原为 FlowImage[]（尺寸为调整后的实际尺寸）
   const flowImages: FlowImage[] = React.useMemo(
@@ -662,15 +667,27 @@ export default function ImageResize({
                   {formatBytes(Math.max(0, totalOrig - totalOut))}
                 </Typography>
               )}
-              <Button
-                variant="contained"
-                size="small"
-                onClick={downloadAll}
-                disabled={!hasOut || working}
-                startIcon={<FolderZipIcon sx={{ fontSize: 16 }} />}
-              >
-                打包 ZIP
-              </Button>
+              {singleOut ? (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => downloadOne(singleOut)}
+                  disabled={working}
+                  startIcon={<DownloadIcon sx={{ fontSize: 16 }} />}
+                >
+                  下载图片
+                </Button>
+              ) : (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={downloadAll}
+                  disabled={!hasOut || working}
+                  startIcon={<FolderZipIcon sx={{ fontSize: 16 }} />}
+                >
+                  打包 ZIP
+                </Button>
+              )}
             </Stack>
           )}
         </Stack>
