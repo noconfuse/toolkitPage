@@ -6,7 +6,7 @@ import LegalDoc, { type LegalBlock } from '@/components/legal/LegalDoc';
 
 const TITLE = '隐私政策';
 const DESCRIPTION =
-  '本站不设账号、不接收你处理的文件，也不加载第三方统计脚本。这里列清会发生的网络请求、服务器日志、本机缓存，以及你可以做的选择。';
+  '本站不设账号、不接收你处理的文件，也不加载第三方广告或行为跟踪脚本。这里列清会发生的网络请求、服务器日志、匿名访问统计、本机缓存，以及你可以做的选择。';
 const UPDATED = '2026-12-31';
 
 export const metadata: Metadata = {
@@ -35,8 +35,9 @@ const BLOCKS: LegalBlock[] = [
   {
     heading: '访问统计与 Cookie',
     paras: [
-      '本站当前不加载任何第三方统计脚本（包括 Google Analytics），不设置统计 Cookie，也不做跨站跟踪。',
-      '如果未来启用不写 Cookie 的访问统计（例如 Cloudflare Web Analytics），只统计页面浏览量、来源与大致地区，不接触你处理的文件；启用时会更新本页说明。',
+      '本站不使用 Google Analytics 等第三方跟踪脚本，不设置统计 Cookie，也不做跨站跟踪。',
+      '页面访问使用 Cloudflare Web Analytics：由 Cloudflare 通过页面里的一段 beacon 脚本记录页面浏览量、来源链接与大致地区，不写 Cookie、不采集个人标识，也接触不到你放进工具的文件、签名笔迹或摄像头画面。',
+      '你可以安装广告 / 脚本拦截扩展，不影响任何工具的使用。',
     ],
   },
   {
@@ -56,7 +57,7 @@ const BLOCKS: LegalBlock[] = [
   {
     heading: '第三方服务清单',
     list: [
-      'Cloudflare：站点托管、CDN 与请求日志。',
+      'Cloudflare：站点托管、CDN、请求日志，以及不写 Cookie 的 Cloudflare Web Analytics 访问统计（上文第 3 节）。',
       '对象存储 / CDN（若在部署中配置）：托管 AI 模型文件，只提供下载。',
       '本站不出售、不共享你的数据，也没有可用于出售的个人数据。若未来接入广告（例如 Google AdSense），广告商可能使用 Cookie 投放广告，届时会在本页更新并明确标注。',
     ],

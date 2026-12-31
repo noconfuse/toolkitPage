@@ -136,8 +136,8 @@ export default function AboutPage() {
             能用浏览器完成的就不上服务器。你的文件不会上传——打开浏览器开发者工具看一眼网络请求就能确认这一点。
           </Typography>
           <Typography variant="body1">
-            <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>不装统计脚本。</Box>{' '}
-            站点当前不加载任何第三方统计或广告脚本，只保留托管商 Cloudflare 的基础访问日志用于安全防护。想自己验证文件没被上传，看<Box component={NextLink} href="/no-upload" sx={{ color: 'text.primary', fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 2 }}>零上传证明</Box>。
+            <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>无跟踪统计。</Box>{' '}
+            站点不用 Google Analytics 等第三方跟踪脚本；页面访问用 Cloudflare Web Analytics 做不写 Cookie 的匿名统计，接触不到你处理的文件。想自己验证文件没被上传，看<Box component={NextLink} href="/no-upload" sx={{ color: 'text.primary', fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 2 }}>零上传证明</Box>。
           </Typography>
           <Typography variant="body1">
             <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>诚实标注。</Box>{' '}
